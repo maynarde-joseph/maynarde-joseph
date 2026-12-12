@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Maynarde Joseph — Software Engineer, Sydney</title>
+  <meta name="description" content="Maynarde Joseph is a software engineering student in Sydney building full-stack web apps, systems software and cloud infrastructure." />
+  <meta name="author" content="Maynarde Joseph" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://maynardejoseph.vercel.app/" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maynardejoseph.vercel.app/" />
+  <meta property="og:title" content="Maynarde Joseph — Software Engineer" />
+  <meta property="og:description" content="Full-stack web, systems software and cloud. Selected work, capabilities and résumé." />
+  <meta property="og:image" content="https://maynardejoseph.vercel.app/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Maynarde Joseph — Software Engineer" />
+  <meta name="twitter:description" content="Full-stack web, systems software and cloud. Selected work, capabilities and résumé." />
+  <meta name="twitter:image" content="https://maynardejoseph.vercel.app/assets/og.png" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preload" as="image" href="assets/portrait.webp" type="image/webp" />
+
+  <script>
+    // Apply saved preferences before first paint to avoid a flash.
+    (function () {
+      var r = document.documentElement;
+      r.classList.replace('no-js', 'js');
+      try {
+        var accents = { volt: ['#c8f03c', '200, 240, 60'], cobalt: ['#4d82ff', '77, 130, 255'], iris: ['#a28bff', '162, 139, 255'], rose: ['#ff5c8a', '255, 92, 138'], mint: ['#34e0a1', '52, 224, 161'] };
+        var a = accents[localStorage.getItem('mj:accent')];
+        if (a) { r.style.setProperty('--accent', a[0]); r.style.setProperty('--accent-rgb', a[1]); }
+        if (localStorage.getItem('mj:effects') === 'off') r.classList.add('no-effects');
+        if (localStorage.getItem('mj:motion') === 'reduced') r.classList.add('reduce-motion');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Maynarde Joseph",
+    "jobTitle": "Software Engineering Student",
+    "url": "https://maynardejoseph.vercel.app/",
+    "image": "https://maynardejoseph.vercel.app/assets/portrait.webp",
+    "address": { "@type": "PostalAddress", "addressLocality": "Sydney", "addressCountry": "AU" },
+    "knowsLanguage": ["English", "Chinese"],
+    "knowsAbout": ["Software Engineering", "Full-stack Development", "Rust", "Python", "C", "C++", "JavaScript", "Java", "AWS", "DevOps"],
+    "sameAs": [
+      "https://www.linkedin.com/in/maynarde-joseph-1a38782a1/",
+      "https://github.com/maynarde-joseph"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Preloader -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__top">
+        <span class="mono">Maynarde Joseph</span>
+        <span class="mono">Portfolio &copy; 2026</span>
+      </div>
+      <div class="preloader__count"><span data-count>0</span><sup>%</sup></div>
+      <div class="preloader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <!-- Global FX layer (click sparks, confetti) -->
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav" data-nav>
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo" data-magnetic data-cursor="link">
+        <span class="nav__logo-mark" aria-hidden="true">MJ</span>
+        <span class="nav__logo-text"><span class="roll" data-text="Maynarde Joseph">Maynarde Joseph</span></span>
+        <span class="sr-only">Home</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <span class="nav__pill" aria-hidden="true"></span>
+        <a href="#about" data-section-link="about"><span class="roll" data-text="About">About</span></a>
+        <a href="#work" data-section-link="work"><span class="roll" data-text="Work">Work</span></a>
+        <a href="#skills" data-section-link="skills"><span class="roll" data-text="Capabilities">Capabilities</span></a>
+        <a href="#resume" data-section-link="resume"><span class="roll" data-text="Résumé">Résumé</span></a>
+        <a href="#contact" data-section-link="contact"><span class="roll" data-text="Contact">Contact</span></a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="kbd-btn" type="button" data-open-palette data-cursor="link" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
+          <span class="kbd-btn__label">Menu</span>
+          <kbd data-mod-key aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd>
+        </button>
+        <button class="burger" type="button" data-burger aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="Mobile">
+      <a href="#about"><span class="mono">01</span>About</a>
+      <a href="#work"><span class="mono">02</span>Work</a>
+      <a href="#skills"><span class="mono">03</span>Capabilities</a>
+      <a href="#resume"><span class="mono">04</span>Résumé</a>
+      <a href="#contact"><span class="mono">05</span>Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="https://www.linkedin.com/in/maynarde-joseph-1a38782a1/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/maynarde-joseph" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="home" aria-label="Introduction">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__meta">
+          <div class="hero__meta-col" data-hero-fade>
+            <span class="mono muted">Role</span>
+            <span>Software Engineer</span>
+          </div>
+          <div class="hero__meta-col" data-hero-fade>
+            <span class="mono muted">Based in</span>
+            <span>Sydney, Australia</span>
+          </div>
+          <div class="hero__meta-col" data-hero-fade>
+            <span class="mono muted">Local time</span>
+            <span><time data-clock>--:--:--</time> <span class="mono muted" data-tz>AEDT</span></span>
+          </div>
+          <div class="hero__meta-col hero__meta-col--status" data-hero-fade>
+            <span class="status"><span class="status__dot"></span>Open to opportunities</span>
+          </div>
+        </div>
+
+        <h1 class="hero__title" aria-label="Maynarde Joseph">
+          <span class="hero__line"><span class="hero__word" data-split-letters>Maynarde</span></span>
+          <span class="hero__line hero__line--indent"><span class="hero__word" data-split-letters>Joseph</span><span class="hero__dot">.</span></span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__lede" data-hero-fade>
+            Software engineering student building fast, considered products across the stack —
+            from <em class="serif">concurrent systems</em> in Rust to cloud-deployed web apps.
+          </p>
+
+          <div class="hero__rotator" data-hero-fade aria-live="polite">
+            <span class="mono muted">I build</span>
+            <span class="rotator" data-rotator='["interfaces","APIs","games","dev tooling","cloud infrastructure"]'>
+              <span class="rotator__word">interfaces</span>
+            </span>
+          </div>
+
+          <div class="hero__ctas" data-hero-fade>
+            <a href="#work" class="btn btn--primary" data-magnetic data-cursor="link">
+              <span class="btn__fill" aria-hidden="true"></span>
+              <span class="roll" data-text="View selected work">View selected work</span>
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+            </a>
+            <a href="https://drive.google.com/file/d/1C76jLSKs9I9jFQUmLN4Y-GKgnsuE2Itx/view?usp=sharing" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic data-cursor="link">
+              <span class="btn__fill" aria-hidden="true"></span>
+              <span class="roll" data-text="Résumé">Résumé</span>
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================== MARQUEE ============================== -->
+    <div class="marquee" aria-label="Technologies I work with">
+      <div class="marquee__row" data-marquee="1">
+        <div class="marquee__track">
+          <span>Next.js</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>Rust</span><i>✦</i><span>C</span><i>✦</i><span>C++</span><i>✦</i><span>Java</span><i>✦</i><span>AWS Lambda</span><i>✦</i><span>OpenCV</span><i>✦</i><span>Tailwind CSS</span><i>✦</i>
+        </div>
+      </div>
+      <div class="marquee__row marquee__row--alt" data-marquee="-1" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Frontend</span><i>/</i><span>Backend</span><i>/</i><span>DevOps</span><i>/</i><span>Amazon S3</span><i>/</i><span>API Gateway</span><i>/</i><span>Amplify</span><i>/</i><span>CI/CD</span><i>/</i><span>Testing &amp; QA</span><i>/</i><span>Systems</span><i>/</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono" data-scramble>01 — About</span>
+          <h2 class="section__title" id="about-title" data-reveal-lines>
+            Engineer by training, <em class="serif">builder</em> by instinct.
+          </h2>
+        </header>
+
+        <div class="about__grid">
+          <figure class="portrait" data-portrait data-cursor="reveal" data-cursor-label="Hello">
+            <div class="portrait__frame" data-tilt="6">
+              <img src="assets/portrait.webp" alt="Portrait of Maynarde Joseph in a black suit" width="1000" height="1500" decoding="async" />
+              <div class="portrait__reveal" aria-hidden="true"><img src="assets/portrait.webp" alt="" width="1000" height="1500" /></div>
+              <div class="portrait__shine" aria-hidden="true"></div>
+            </div>
+            <figcaption class="portrait__caption mono">
+              <span>Maynarde Joseph</span>
+              <span>Sydney, AU</span>
+            </figcaption>
+
+            <div class="badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs><path id="badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+                <text><textPath href="#badge-circle">Software Engineer • Sydney • Builder • </textPath></text>
+              </svg>
+              <span class="badge__core">✦</span>
+            </div>
+          </figure>
+
+          <div class="about__copy">
+            <p class="about__lead" data-scrub-words>
+              I’m a software engineering student in Sydney who loves the moment an idea turns into something real — a tool people use, a game people play, a system that quietly does its job. I work across the stack, from interfaces in Next.js to concurrent systems in Rust and serverless backends on AWS.
+            </p>
+
+            <p class="about__body muted" data-reveal>
+              I care about the details that make software feel effortless: clean architecture, fast and accessible interfaces, and automated pipelines that make shipping routine. Every project here started as a question I wanted to answer by building.
+            </p>
+
+            <dl class="stats">
+              <div class="stat" data-reveal>
+                <dt class="mono muted">Shipped projects</dt>
+                <dd><span data-counter="6">0</span><span class="stat__plus">+</span></dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt class="mono muted">Programming languages</dt>
+                <dd><span data-counter="6">0</span></dd>
+              </div>
+              <div class="stat" data-reveal>
+                <dt class="mono muted">Spoken languages</dt>
+                <dd><span data-counter="2">0</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== WORK ============================== -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <span class="section__index mono" data-scramble>02 — Selected work</span>
+            <h2 class="section__title" id="work-title" data-reveal-lines>
+              Where ideas become <em class="serif">reality</em>.
+            </h2>
+          </div>
+          <div class="section__aside">
+            <p class="muted" data-reveal>A selection of things I’ve designed, engineered and shipped — spanning full-stack web, systems programming and games.</p>
+            <div class="filters" role="group" aria-label="Filter projects" data-filters data-reveal>
+              <span class="filters__pill" aria-hidden="true"></span>
+              <button type="button" class="is-active" data-filter="all" aria-pressed="true" data-cursor="link">All <sup>6</sup></button>
+              <button type="button" data-filter="web" aria-pressed="false" data-cursor="link">Web <sup>3</sup></button>
+              <button type="button" data-filter="systems" aria-pressed="false" data-cursor="link">Systems <sup>3</sup></button>
+              <button type="button" data-filter="games" aria-pressed="false" data-cursor="link">Games <sup>1</sup></button>
+            </div>
+          </div>
+        </header>
+
+        <div class="projects" data-projects>
+          <!-- 01 -->
+          <article class="project project--feature" data-category="web" data-reveal>
+            <div class="project__card" data-tilt="4" data-spotlight>
+              <a class="project__media" href="https://stockgame-josephs-projects-d5a2dc89.vercel.app/" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Open" aria-label="Open Stock Simulator (live site)">
+                <img src="assets/stock-simulator.webp" alt="Stock Simulator dashboard with a watchlist, candlestick chart and trade panel" width="1400" height="821" loading="lazy" decoding="async" />
+                <span class="project__glare" aria-hidden="true"></span>
+              </a>
+              <div class="project__body">
+                <div class="project__meta mono">
+                  <span>01</span>
+                  <span>Full-stack · Web</span>
+                </div>
+                <h3 class="project__title">Stock Simulator</h3>
+                <p class="project__desc">A full-stack stock market simulator with live candlestick charts, watchlists and simulated trading — layered with analytics, AI-powered features and gamified progression.</p>
+                <ul class="tags" aria-label="Highlights">
+                  <li>Real-time data</li><li>Analytics</li><li>AI features</li>
+                </ul>
+                <div class="project__links">
+                  <a class="link-arrow" href="https://stockgame-josephs-projects-d5a2dc89.vercel.app/" target="_blank" rel="noopener" data-cursor="link"><span class="roll" data-text="Live site">Live site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                  <a class="link-arrow" href="https://youtu.be/40f_JnAWPRc" target="_blank" rel="noopener" data-cursor="link"><span class="roll" data-text="Watch demo">Watch demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="project" data-category="systems" data-reveal>
+            <div class="project__card" data-tilt="5" data-spotlight>
+              <a class="project__media" href="https://github.com/maynarde-joseph/spreadsheet" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Code" aria-label="View Multithreaded Spreadsheet repository">
+                <img src="assets/spreadsheet.webp" alt="Rust source code for the multithreaded spreadsheet in an editor" width="1400" height="875" loading="lazy" decoding="async" />
+                <span class="project__glare" aria-hidden="true"></span>
+              </a>
+              <div class="project__body">
+                <div class="project__meta mono"><span>02</span><span>Systems · Rust</span></div>
+                <h3 class="project__title">Multithreaded Spreadsheet</h3>
+                <p class="project__desc">A concurrent spreadsheet engine in Rust that serves multiple simultaneous connections and keeps cell updates consistent across a shared virtual sheet.</p>
+                <ul class="tags"><li>Rust</li><li>Concurrency</li><li>Networking</li></ul>
+                <div class="project__links">
+                  <a class="link-arrow" href="https://github.com/maynarde-joseph/spreadsheet" target="_blank" rel="noopener" data-cursor="link"><span class="roll" data-text="Repository">Repository</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="project" data-category="web" data-reveal>
+            <div class="project__card" data-tilt="5" data-spotlight>
+              <a class="project__media" href="https://pixel-me-josephs-projects-d5a2dc89.vercel.app/" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Try it" aria-label="Open Pixel Art Editor (live site)">
+                <img src="assets/pixel-art.webp" alt="Pixel art editor with a drawing grid and colour picker" width="1400" height="789" loading="lazy" decoding="async" />
+                <span class="project__glare" aria-hidden="true"></span>
+              </a>
+              <div class="project__body">
+                <div class="project__meta mono"><span>03</span><span>Web · Creative tool</span></div>
+                <h3 class="project__title">Pixel Art Editor</h3>
+                <p class="project__desc">A browser-based pixel art editor: upload a starting image, draw on the grid with any colour, and export your artwork as a PNG.</p>
+                <ul class="tags"><li>Web app</li><li>Image export</li><li>Colour picker</li></ul>
+                <div class="project__links">
+                  <a class="link-arrow" href="https://pixel-me-josephs-projects-d5a2dc89.vercel.app/" target="_blank" rel="noopener" data-cursor="link"><span class="roll" data-text="Try it out">Try it out</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="project" data-category="systems" data-reveal>
+            <div class="project__card" data-tilt="5" data-spotlight>
+              <a class="project__media" href="https://github.com/maynarde-joseph/pixelize" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Code" aria-label="View Pixelate repository">
+                <img src="assets/pixelate.webp" alt="Side-by-side original and pixelated images of a wizard" width="1400" height="875" loading="lazy" decoding="async" />
+                <span class="project__glare" aria-hidden="true"></span>
+              </a>
+              <div class="project__body">
+                <div class="project__meta mono"><span>04</span><span>Systems · C++</span></div>
+                <h3 class="project__title">Pixelate</h3>
+                <p class="project__desc">An image-processing tool written in C++ with OpenCV that pixelates any image — a growing playground for computer-vision techniques.</p>
+                <ul class="tags"><li>C++</li><li>OpenCV</li><li>Computer vision</li></ul>
+                <div class="project__links">
+                  <a class="link-arrow" href="https://github.com/maynarde-joseph/pixelize" target="_blank" rel="noopener" data-cursor="link"><span class="roll" data-text="Repository">Repository</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="project" data-category="games web" data-reveal>
+            <div class="project__card" data-tilt="5" data-spotlight>
+              <a class="project__media" href="https://maynarde-joseph.github.io/x2048/" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Play" aria-label="Play 2048">
+                <img src="assets/2048.webp" alt="2048 game board with coloured number tiles" width="1400" height="789" loading="lazy" decoding="async" />
+                <span class="project__glare" aria-hidden="true"></span>
+              </a>
+              <div class="project__body">
+                <div class="project__meta mono"><span>05</span><span>Game · Web</span></div>
+                <h3 class="project__title">2048</h3>
+                <p class="project__desc">The sliding-tile number puzzle, built from scratch in vanilla JavaScript, HTML and CSS. Merge matching tiles and chase the 2048 tile.</p>
+                <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+                <div class="project__links">
+                  <a class="link-arrow" href="https://maynarde-joseph.github.io/x2048/" target="_blank" rel="noopener" data-cursor="link"><span class="roll" data-text="Play now">Play now</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="project" data-category="systems" data-reveal>
+            <div class="project__card" data-tilt="5" data-spotlight>
+              <a class="project__media" href="https://www.youtube.com/watch?v=PESo1phQQJE" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Watch" aria-label="Watch the Educational Keylogger demo">
+                <img src="assets/keylogger.webp" alt="macOS desktop with Activity Monitor open during the keylogger demo" width="1400" height="875" loading="lazy" decoding="async" />
+                <span class="project__glare" aria-hidden="true"></span>
+              </a>
+              <div class="project__body">
+                <div class="project__meta mono"><span>06</span><span>Security · Python</span></div>
+                <h3 class="project__title">Educational Keylogger</h3>
+                <p class="project__desc">A standalone macOS keylogger in Python, built for security education — exploring how background input capture works on a modern operating system.</p>
+                <ul class="tags"><li>Python</li><li>macOS</li><li>Security research</li></ul>
+                <div class="project__links">
+                  <a class="link-arrow" href="https://www.youtube.com/watch?v=PESo1phQQJE" target="_blank" rel="noopener" data-cursor="link"><span class="roll" data-text="Watch demo">Watch demo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="work__more" data-reveal>
+          <a href="https://github.com/maynarde-joseph" target="_blank" rel="noopener" class="btn btn--ghost" data-magnetic data-cursor="link">
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span class="roll" data-text="More on GitHub">More on GitHub</span>
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SKILLS ============================== -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <span class="section__index mono" data-scramble>03 — Capabilities</span>
+            <h2 class="section__title" id="skills-title" data-reveal-lines>
+              Not just a developer —&nbsp;I&nbsp;build <em class="serif">experiences</em>.
+            </h2>
+          </div>
+          <div class="section__aside">
+            <p class="muted" data-reveal>End-to-end capability, from pixel-perfect interfaces to the infrastructure that ships them. Hover and play — every tile is live.</p>
+          </div>
+        </header>
+
+        <div class="bento" data-bento>
+          <!-- Frontend -->
+          <article class="tile tile--frontend" data-reveal>
+            <div class="tile__visual">
+              <div class="playground" data-playground>
+                <div class="playground__preview" data-pg-preview>
+                  <div class="pg-card">
+                    <div class="pg-card__avatar"></div>
+                    <div class="pg-card__lines"><span></span><span></span></div>
+                    <button type="button" class="pg-card__btn" tabindex="-1">Follow</button>
+                  </div>
+                </div>
+                <div class="playground__controls">
+                  <label class="pg-control">
+                    <span class="mono">Radius</span>
+                    <input type="range" min="0" max="28" value="14" data-pg-radius aria-label="Card corner radius" />
+                  </label>
+                  <label class="pg-control">
+                    <span class="mono">Hue</span>
+                    <input type="range" min="0" max="360" value="18" data-pg-hue aria-label="Accent hue" />
+                  </label>
+                  <label class="pg-switch">
+                    <input type="checkbox" checked data-pg-theme aria-label="Dark preview" />
+                    <span class="pg-switch__track"><span class="pg-switch__thumb"></span></span>
+                    <span class="mono">Dark</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="tile__body">
+              <span class="tile__kicker mono">Frontend</span>
+              <h3 class="tile__title">Interfaces that feel effortless</h3>
+              <p class="tile__desc">Interactive, accessible UIs with Next.js and modern component systems — ShadCN, Material Tailwind and Aceternity UI.</p>
+            </div>
+          </article>
+
+          <!-- Languages -->
+          <article class="tile tile--langs" data-reveal>
+            <div class="tile__visual">
+              <div class="orbit" data-orbit>
+                <div class="orbit__ring orbit__ring--1"></div>
+                <div class="orbit__ring orbit__ring--2"></div>
+                <div class="orbit__core mono">&lt;/&gt;</div>
+                <span class="orbit__item is-pro" style="--i:0;--n:3;--r:1">C</span>
+                <span class="orbit__item is-pro" style="--i:1;--n:3;--r:1">Python</span>
+                <span class="orbit__item is-pro" style="--i:2;--n:3;--r:1">JavaScript</span>
+                <span class="orbit__item" style="--i:0;--n:3;--r:2">Rust</span>
+                <span class="orbit__item" style="--i:1;--n:3;--r:2">Java</span>
+                <span class="orbit__item" style="--i:2;--n:3;--r:2">C++</span>
+              </div>
+            </div>
+            <div class="tile__body">
+              <span class="tile__kicker mono">Languages</span>
+              <h3 class="tile__title">Polyglot by default</h3>
+              <p class="tile__desc">Proficient in <strong>C, Python and JavaScript</strong>. Trained in Rust, Java and C++.</p>
+            </div>
+          </article>
+
+          <!-- Backend -->
+          <article class="tile tile--backend" data-reveal>
+            <div class="tile__visual">
+              <div class="log" data-log aria-hidden="true"></div>
+            </div>
+            <div class="tile__body">
+              <span class="tile__kicker mono">Backend</span>
+              <h3 class="tile__title">APIs built to scale</h3>
+              <p class="tile__desc">Server-side logic, APIs and data models designed for reliability and scale.</p>
+            </div>
+          </article>
+
+          <!-- DevOps -->
+          <article class="tile tile--devops" data-reveal>
+            <div class="tile__visual">
+              <div class="pipeline" data-pipeline aria-hidden="true">
+                <div class="pipeline__stage"><span class="pipeline__node"></span><span class="mono">Commit</span></div>
+                <div class="pipeline__stage"><span class="pipeline__node"></span><span class="mono">Build</span></div>
+                <div class="pipeline__stage"><span class="pipeline__node"></span><span class="mono">Test</span></div>
+                <div class="pipeline__stage"><span class="pipeline__node"></span><span class="mono">Deploy</span></div>
+                <div class="pipeline__track"><span class="pipeline__pulse"></span></div>
+              </div>
+              <div class="pipeline__status mono" data-pipeline-status>Pipeline idle</div>
+            </div>
+            <div class="tile__body">
+              <span class="tile__kicker mono">DevOps</span>
+              <h3 class="tile__title">Shipping on autopilot</h3>
+              <p class="tile__desc">Automated delivery pipelines, infrastructure provisioning and monitoring for continuous deployment.</p>
+            </div>
+          </article>
+
+          <!-- AWS -->
+          <article class="tile tile--cloud" data-reveal>
+            <div class="tile__visual">
+              <svg class="cloudmap" viewBox="0 0 300 170" data-cloudmap aria-hidden="true">
+                <g class="cloudmap__edges">
+                  <path id="e1" d="M60 45 L150 85" />
+                  <path id="e2" d="M150 85 L240 45" />
+                  <path id="e3" d="M150 85 L240 128" />
+                  <path id="e4" d="M60 128 L150 85" />
+                </g>
+                <circle class="cloudmap__packet" r="3"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#e1" /></animateMotion></circle>
+                <circle class="cloudmap__packet" r="3"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#e2" /></animateMotion></circle>
+                <circle class="cloudmap__packet" r="3"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#e3" /></animateMotion></circle>
+                <circle class="cloudmap__packet" r="3"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#e4" /></animateMotion></circle>
+                <g class="cloudmap__node" transform="translate(60 45)"><rect x="-42" y="-14" width="84" height="28" rx="8" /><text y="4">Amplify</text></g>
+                <g class="cloudmap__node cloudmap__node--core" transform="translate(150 85)"><rect x="-50" y="-16" width="100" height="32" rx="9" /><text y="4">API Gateway</text></g>
+                <g class="cloudmap__node" transform="translate(240 45)"><rect x="-38" y="-14" width="76" height="28" rx="8" /><text y="4">Lambda</text></g>
+                <g class="cloudmap__node" transform="translate(240 128)"><rect x="-30" y="-14" width="60" height="28" rx="8" /><text y="4">S3</text></g>
+                <g class="cloudmap__node cloudmap__node--client" transform="translate(60 128)"><rect x="-36" y="-14" width="72" height="28" rx="8" /><text y="4">Client</text></g>
+              </svg>
+            </div>
+            <div class="tile__body">
+              <span class="tile__kicker mono">Cloud · AWS</span>
+              <h3 class="tile__title">Serverless architecture</h3>
+              <p class="tile__desc">Amplify, S3, Lambda and API Gateway — wired together into lean, scalable backends.</p>
+            </div>
+          </article>
+
+          <!-- Testing -->
+          <article class="tile tile--testing" data-reveal>
+            <div class="tile__visual">
+              <div class="terminal" data-terminal aria-hidden="true">
+                <div class="terminal__bar"><span></span><span></span><span></span><em class="mono">~/project — test</em></div>
+                <pre class="terminal__body mono" data-terminal-body></pre>
+              </div>
+            </div>
+            <div class="tile__body">
+              <span class="tile__kicker mono">Testing &amp; QA</span>
+              <h3 class="tile__title">Confidence in every release</h3>
+              <p class="tile__desc">Unit, integration and end-to-end testing so features ship working — and stay that way.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== RESUME ============================== -->
+    <section class="section resume" id="resume" aria-labelledby="resume-title">
+      <div class="container">
+        <div class="resume__grid">
+          <div class="resume__intro">
+            <span class="section__index mono" data-scramble>04 — Résumé</span>
+            <h2 class="section__title" id="resume-title" data-reveal-lines>
+              Ready for a <em class="serif">professional</em> environment.
+            </h2>
+            <p class="muted" data-reveal>A creative, detail-driven engineer with hands-on experience across frontend, backend, AWS and DevOps — comfortable owning features from first commit to production.</p>
+            <div data-reveal>
+              <a href="https://drive.google.com/file/d/1C76jLSKs9I9jFQUmLN4Y-GKgnsuE2Itx/view?usp=sharing" target="_blank" rel="noopener" class="btn btn--primary" data-magnetic data-cursor="link">
+                <span class="btn__fill" aria-hidden="true"></span>
+                <span class="roll" data-text="View full résumé">View full résumé</span>
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <ol class="rows">
+            <li class="row" data-reveal>
+              <span class="row__label mono">Education</span>
+              <span class="row__title">Software Engineering degree</span>
+              <span class="row__meta mono">In progress</span>
+            </li>
+            <li class="row" data-reveal>
+              <span class="row__label mono">Experience</span>
+              <span class="row__title">DevOps &amp; software development</span>
+              <span class="row__meta mono">Hands-on</span>
+            </li>
+            <li class="row" data-reveal>
+              <span class="row__label mono">Focus</span>
+              <span class="row__title">Frontend · Backend · AWS · DevOps</span>
+              <span class="row__meta mono">Full-stack</span>
+            </li>
+            <li class="row" data-reveal>
+              <span class="row__label mono">Languages</span>
+              <span class="row__title">English &amp; Chinese</span>
+              <span class="row__meta mono">Fluent</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <span class="section__index mono" data-scramble>05 — Contact</span>
+        <p class="contact__kicker muted" data-reveal>Have a role, project or idea in mind?</p>
+        <h2 class="contact__title" id="contact-title">
+          <span class="contact__line" data-reveal-lines>Let’s build</span>
+          <span class="contact__line" data-reveal-lines><em class="serif">something</em> great.</span>
+        </h2>
+
+        <ul class="contact__links">
+          <li data-reveal>
+            <a href="https://www.linkedin.com/in/maynarde-joseph-1a38782a1/" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Connect">
+              <span class="contact__name">LinkedIn</span>
+              <span class="contact__hint mono">Connect with me</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="https://github.com/maynarde-joseph" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Explore">
+              <span class="contact__name">GitHub</span>
+              <span class="contact__hint mono">@maynarde-joseph</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="https://drive.google.com/file/d/1C76jLSKs9I9jFQUmLN4Y-GKgnsuE2Itx/view?usp=sharing" target="_blank" rel="noopener" data-cursor="view" data-cursor-label="Read">
+              <span class="contact__name">Résumé</span>
+              <span class="contact__hint mono">PDF on Google Drive</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer" data-footer>
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <span class="mono muted">Navigate</span>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#skills">Capabilities</a></li>
+            <li><a href="#resume">Résumé</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="mono muted">Elsewhere</span>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/maynarde-joseph-1a38782a1/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/maynarde-joseph" target="_blank" rel="noopener">GitHub ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="mono muted">Sydney</span>
+          <ul>
+            <li><time data-clock>--:--:--</time></li>
+            <li class="muted">Press <kbd data-mod-key>⌘</kbd> <kbd>K</kbd> for shortcuts</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__word" data-footer-word aria-hidden="true">
+        <span>MAYNARDE</span>
+      </div>
+
+      <div class="footer__bottom mono">
+        <span>&copy; <span data-year>2026</span> Maynarde Joseph</span>
+        <span class="muted">Designed &amp; engineered in Sydney</span>
+        <a href="#home" class="to-top" data-cursor="link">Back to top ↑</a>
+      </div>
+    </div>
+    <!-- Scroll progress / back-to-top -->
+    <a href="#home" class="progress-ring" data-progress aria-label="Back to top" data-cursor="link">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="progress-ring__bg" cx="24" cy="24" r="21" />
+        <circle class="progress-ring__fg" cx="24" cy="24" r="21" />
+      </svg>
+      <svg class="progress-ring__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </a>
+  </footer>
+
+  <!-- Command palette -->
+  <div class="palette" data-palette hidden>
+    <div class="palette__backdrop" data-close-palette></div>
+    <div class="palette__panel" role="dialog" aria-modal="true" aria-label="Command menu">
+      <div class="palette__search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="text" placeholder="Type a command or search…" aria-label="Search commands" autocomplete="off" spellcheck="false" data-palette-input />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette__list" role="listbox" aria-label="Commands" data-palette-list></ul>
+      <div class="palette__foot mono">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Select</span>
+        <span class="muted">Tip: try the Konami code</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <noscript>
+    <style>.preloader{display:none}.cursor{display:none}</style>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

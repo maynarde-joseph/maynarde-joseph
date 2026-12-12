@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found — Maynarde Joseph</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+  <style>
+    :root { --bg: #0a0a0b; --fg: #f2f0eb; --muted: #8d8c87; --accent: #ff5c28; --line: rgba(255,255,255,.08); }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Geist", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    main { text-align: center; display: grid; gap: 20px; justify-items: center; }
+    .code {
+      font-size: clamp(120px, 30vw, 320px);
+      font-weight: 500;
+      line-height: .8;
+      letter-spacing: -.06em;
+      background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), var(--accent), var(--fg) 70%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .mono { font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-size: clamp(24px, 3vw, 36px); font-weight: 500; letter-spacing: -.03em; }
+    h1 em { font-family: "Instrument Serif", serif; font-weight: 400; }
+    p { color: var(--muted); max-width: 40ch; }
+    a {
+      display: inline-flex; align-items: center; gap: 10px;
+      height: 52px; padding: 0 24px; margin-top: 8px;
+      border-radius: 999px; background: var(--accent); color: var(--bg);
+      font-weight: 500; text-decoration: none;
+      transition: background-color .3s ease;
+    }
+    a:hover { background: var(--fg); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="mono">Error 404</span>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>This page took a <em>wrong turn</em>.</h1>
+    <p>The page you’re looking for doesn’t exist or has moved.</p>
+    <a href="/">Back to the homepage →</a>
+  </main>
+  <script>
+    addEventListener('pointermove', function (e) {
+      var el = document.querySelector('.code');
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    });
+  </script>
+</body>
+</html>
