@@ -2,6 +2,7 @@ import { $, $$, escapeHTML, store, toast } from './utils.js';
 import { toggleCursor } from './cursor.js';
 import { confetti } from './fx.js';
 import { THEMES, currentTheme, setTheme } from './theme.js';
+import { FONTS, currentFonts, applyFonts } from './fonts.js';
 
 /* ==========================================================================
    Command palette (⌘K / Ctrl K), themes, accents, preferences, Konami code
@@ -86,6 +87,11 @@ function buildCommands() {
       group: 'Appearance', label: `Accent: ${a.label}`, swatch: a.hex, keywords: 'colour color palette',
       hint: store.get('mj:accent', DEFAULT_ACCENT) === key ? 'Current' : '',
       run: () => applyAccent(key, { announce: true }),
+    })),
+    ...Object.entries(FONTS).map(([key, f]) => ({
+      group: 'Typography', label: `Font: ${f.label}`, icon: 'Aa', keywords: 'typeface type',
+      hint: currentFonts() === key ? 'Current' : f.note,
+      run: () => applyFonts(key, { announce: true }),
     })),
     {
       group: 'Appearance', label: 'Toggle custom cursor', icon: '◎', keywords: 'pointer mouse',

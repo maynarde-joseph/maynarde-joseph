@@ -66,6 +66,9 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-serif: "Instrument Serif", "Times New Roman", serif;
+  /* Big headings. Font presets (js/fonts.js) may swap these and scale tracking. */
+  --font-display: var(--font-sans);
+  --track: 1;
 
   /* Layout */
   --container: 1400px;
@@ -277,7 +280,8 @@ button:focus-visible .roll__char { transform: translateY(-1.3em); }
   font-size: clamp(96px, 20vw, 300px);
   font-weight: 500;
   line-height: 0.8;
-  letter-spacing: -0.06em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.06em * var(--track));
   font-variant-numeric: tabular-nums;
 }
 .preloader__count sup { font-size: 0.25em; vertical-align: top; color: var(--accent-text); margin-left: 0.08em; }
@@ -574,7 +578,8 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   border-bottom: 1px solid var(--line);
   font-size: clamp(36px, 10vw, 56px);
   font-weight: 500;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.04em * var(--track));
   line-height: 1.1;
   opacity: 0;
   transform: translateY(24px);
@@ -767,7 +772,8 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   font-size: clamp(60px, min(18.6vw, 25.5vh), 300px);
   font-weight: 500;
   line-height: 0.84;
-  letter-spacing: -0.055em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.055em * var(--track));
   margin-left: -0.04em;
   user-select: none;
 }
@@ -857,7 +863,8 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   padding-right: clamp(20px, 2.6vw, 40px);
   font-size: clamp(30px, 4.4vw, 64px);
   font-weight: 500;
-  letter-spacing: -0.045em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.045em * var(--track));
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -897,7 +904,8 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   font-size: clamp(42px, 6.2vw, 100px);
   font-weight: 500;
   line-height: 0.98;
-  letter-spacing: -0.048em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.048em * var(--track));
   text-wrap: balance;
 }
 .section__title .serif { font-size: 1.06em; letter-spacing: -0.03em; }
@@ -1013,7 +1021,7 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
 .about__lead {
   font-size: clamp(24px, 2.7vw, 42px);
   line-height: 1.22;
-  letter-spacing: -0.032em;
+  letter-spacing: calc(-0.032em * var(--track));
   font-weight: 450;
   text-wrap: pretty;
 }
@@ -1034,7 +1042,8 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   font-size: clamp(56px, 6.4vw, 96px);
   font-weight: 500;
   line-height: 0.9;
-  letter-spacing: -0.06em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.06em * var(--track));
   font-variant-numeric: tabular-nums;
 }
 .stat__plus { color: var(--accent-text); }
@@ -1174,7 +1183,8 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   font-size: clamp(26px, 2.5vw, 38px);
   font-weight: 500;
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.04em * var(--track));
 }
 .project__desc { max-width: 54ch; color: var(--fg-dim); font-size: 16px; }
 .project__links { display: flex; gap: 24px; margin-top: auto; padding-top: 6px; }
@@ -1251,7 +1261,7 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
 }
 .tile__body { display: flex; flex-direction: column; gap: 8px; }
 .tile__kicker { color: var(--accent-text); }
-.tile__title { font-size: clamp(22px, 1.9vw, 28px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; }
+.tile__title { font-family: var(--font-display); font-size: clamp(22px, 1.9vw, 28px); font-weight: 500; letter-spacing: calc(-0.035em * var(--track)); line-height: 1.1; }
 .tile__desc { color: var(--fg-dim); font-size: 15.5px; max-width: 52ch; }
 
 .tile--frontend { grid-column: span 7; }
@@ -1636,7 +1646,7 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: 130px minmax(0, 1fr) auto;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
   padding: clamp(26px, 3vw, 40px) 8px;
@@ -1657,9 +1667,36 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
 .row:hover { color: var(--on-fg); padding-inline: 24px; }
 .row:hover::before { transform: scaleY(1); }
 .row__label { color: var(--accent-text); }
-.row__title { font-size: clamp(22px, 2.5vw, 36px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; }
+.row__title { font-family: var(--font-display); font-size: clamp(22px, 2.5vw, 36px); font-weight: 500; letter-spacing: calc(-0.035em * var(--track)); line-height: 1.1; }
 .row__meta { color: var(--muted); transition: color 0.3s ease; }
 .row:hover .row__meta { color: var(--on-fg-dim); }
+
+/* Impact metrics */
+.impact { margin-top: clamp(56px, 7vw, 96px); }
+.impact__title { color: var(--accent-text); margin-bottom: 20px; }
+.impact__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+}
+.impact__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 24px 24px 0 0;
+}
+.impact__item + .impact__item { padding-left: 24px; border-left: 1px solid var(--line); }
+.impact__item dd {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 5.6vw, 88px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: calc(-0.06em * var(--track));
+  font-variant-numeric: tabular-nums;
+}
+.impact__unit { color: var(--accent-text); }
+.impact__item dt { color: var(--muted); font-size: 14px; line-height: 1.45; max-width: 26ch; }
 .row:hover .row__label { color: var(--accent-on-fg); }
 
 /* ---------------------------------------------------------------- Contact */
@@ -1669,7 +1706,8 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   font-size: clamp(56px, 11.5vw, 196px);
   font-weight: 500;
   line-height: 0.9;
-  letter-spacing: -0.058em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.058em * var(--track));
   margin-bottom: clamp(48px, 6vw, 96px);
 }
 .contact__line { display: block; }
@@ -1690,7 +1728,8 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
 .contact__name {
   font-size: clamp(32px, 4.6vw, 68px);
   font-weight: 500;
-  letter-spacing: -0.045em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.045em * var(--track));
   line-height: 1;
   transition: transform 0.6s var(--ease-out), color 0.4s ease;
 }
@@ -1745,7 +1784,8 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   font-size: clamp(56px, 16.4vw, 300px);
   font-weight: 600;
   line-height: 0.78;
-  letter-spacing: -0.065em;
+  font-family: var(--font-display);
+  letter-spacing: calc(-0.065em * var(--track));
   text-align: center;
   white-space: nowrap;
   user-select: none;
@@ -1902,7 +1942,7 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   flex-shrink: 0;
 }
 .palette__swatch { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); }
-.palette__hint { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.palette__hint { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
 .palette__empty { padding: 28px 12px; text-align: center; color: var(--muted); }
 .palette__foot {
   display: flex;
@@ -1988,6 +2028,9 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   .stat + .stat { padding-left: 12px; }
   .stat dt { font-size: 10px; }
   .row { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .impact__grid { grid-template-columns: 1fr 1fr; }
+  .impact__item:nth-child(3) { padding-left: 0; border-left: 0; }
+  .impact__item:nth-child(n + 3) { margin-top: 28px; }
   .row__label { grid-column: 1 / -1; }
   .contact__links a { grid-template-columns: 1fr auto; }
   .contact__hint { display: none; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Maynarde Joseph — Software Engineer, Sydney</title>
-  <meta name="description" content="Maynarde Joseph is a software engineering student in Sydney building full-stack web apps, systems software and cloud infrastructure." />
+  <meta name="description" content="Maynarde Joseph is a software engineer in Sydney, a UNSW Software Engineering (Honours) graduate and former TikTok frontend engineering intern, building full-stack web apps, systems software and cloud infrastructure." />
   <meta name="author" content="Maynarde Joseph" />
   <meta name="theme-color" content="#fbfff4" />
   <meta name="color-scheme" content="light dark" />
@@ -55,6 +55,14 @@
           r.style.setProperty('--accent', a[0]); r.style.setProperty('--accent-rgb', a[1]);
           r.style.setProperty('--accent-deep', a[2]); r.style.setProperty('--accent-deep-rgb', a[3]);
         }
+        var f = localStorage.getItem('mj:fonts-css');
+        if (f) {
+          f = JSON.parse(f);
+          var l = document.createElement('link');
+          l.id = 'font-lab'; l.rel = 'stylesheet'; l.href = f.href;
+          document.head.appendChild(l);
+          for (var k in f.css) r.style.setProperty(k, f.css[k]);
+        }
         if (localStorage.getItem('mj:effects') === 'off') r.classList.add('no-effects');
         if (localStorage.getItem('mj:motion') === 'reduced') r.classList.add('reduce-motion');
       } catch (e) {}
@@ -66,12 +74,13 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Maynarde Joseph",
-    "jobTitle": "Software Engineering Student",
+    "jobTitle": "Software Engineer",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "UNSW Sydney" },
     "url": "https://maynardejoseph.vercel.app/",
     "image": "https://maynardejoseph.vercel.app/assets/portrait.webp",
     "address": { "@type": "PostalAddress", "addressLocality": "Sydney", "addressCountry": "AU" },
     "knowsLanguage": ["English", "Chinese"],
-    "knowsAbout": ["Software Engineering", "Full-stack Development", "Rust", "Python", "C", "C++", "JavaScript", "Java", "AWS", "DevOps"],
+    "knowsAbout": ["Software Engineering", "Frontend Development", "Full-stack Development", "TypeScript", "JavaScript", "React", "Next.js", "Python", "Rust", "C", "C++", "AWS", "DevOps"],
     "sameAs": [
       "https://www.linkedin.com/in/maynarde-joseph-1a38782a1/",
       "https://github.com/maynarde-joseph"
@@ -197,13 +206,13 @@
 
         <div class="hero__bottom">
           <p class="hero__lede" data-hero-fade>
-            Software engineering student building fast, considered products across the stack —
-            from <em class="serif">concurrent systems</em> in Rust to cloud-deployed web apps.
+            Software engineer and UNSW graduate, formerly a frontend intern at TikTok — building fast,
+            considered products from <em class="serif">data-heavy interfaces</em> to cloud-deployed services.
           </p>
 
           <div class="hero__rotator" data-hero-fade aria-live="polite">
             <span class="mono muted">I build</span>
-            <span class="rotator" data-rotator='["interfaces","APIs","games","dev tooling","cloud infrastructure"]'>
+            <span class="rotator" data-rotator='["interfaces","internal platforms","APIs","games","cloud infrastructure"]'>
               <span class="rotator__word">interfaces</span>
             </span>
           </div>
@@ -229,12 +238,12 @@
     <div class="marquee" aria-label="Technologies I work with">
       <div class="marquee__row" data-marquee="1">
         <div class="marquee__track">
-          <span>Next.js</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>Rust</span><i>✦</i><span>C</span><i>✦</i><span>C++</span><i>✦</i><span>Java</span><i>✦</i><span>AWS Lambda</span><i>✦</i><span>OpenCV</span><i>✦</i><span>Tailwind CSS</span><i>✦</i>
+          <span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Python</span><i>✦</i><span>Rust</span><i>✦</i><span>C++</span><i>✦</i><span>FastAPI</span><i>✦</i><span>AWS Lambda</span><i>✦</i><span>Terraform</span><i>✦</i><span>Tailwind CSS</span><i>✦</i>
         </div>
       </div>
       <div class="marquee__row marquee__row--alt" data-marquee="-1" aria-hidden="true">
         <div class="marquee__track">
-          <span>Frontend</span><i>/</i><span>Backend</span><i>/</i><span>DevOps</span><i>/</i><span>Amazon S3</span><i>/</i><span>API Gateway</span><i>/</i><span>Amplify</span><i>/</i><span>CI/CD</span><i>/</i><span>Testing &amp; QA</span><i>/</i><span>Systems</span><i>/</i>
+          <span>Frontend</span><i>/</i><span>Backend for Frontend</span><i>/</i><span>DynamoDB</span><i>/</i><span>API Gateway</span><i>/</i><span>Amplify</span><i>/</i><span>CloudWatch</span><i>/</i><span>Docker</span><i>/</i><span>Testing &amp; QA</span><i>/</i><span>Systems</span><i>/</i>
         </div>
       </div>
     </div>
@@ -272,24 +281,24 @@
 
           <div class="about__copy">
             <p class="about__lead" data-scrub-words>
-              I’m a software engineering student in Sydney who loves the moment an idea turns into something real — a tool people use, a game people play, a system that quietly does its job. I work across the stack, from interfaces in Next.js to concurrent systems in Rust and serverless backends on AWS.
+              I’m a software engineer in Sydney and a recent UNSW graduate who loves the moment an idea turns into something real — a tool people use, a game people play, a system that quietly does its job. I work across the stack, from React and Next.js interfaces to concurrent systems in Rust and serverless backends on AWS.
             </p>
 
             <p class="about__body muted" data-reveal>
-              I care about the details that make software feel effortless: clean architecture, fast and accessible interfaces, and automated pipelines that make shipping routine. Every project here started as a question I wanted to answer by building.
+              Most recently I spent six months as a frontend engineering intern at TikTok, building internal business tools used across three regions. I care about the details that make software feel effortless: clean architecture, fast and accessible interfaces, and the monitoring that keeps them that way.
             </p>
 
             <dl class="stats">
+              <div class="stat" data-reveal>
+                <dt class="mono muted">Months at TikTok</dt>
+                <dd><span data-counter="6">0</span></dd>
+              </div>
               <div class="stat" data-reveal>
                 <dt class="mono muted">Shipped projects</dt>
                 <dd><span data-counter="6">0</span><span class="stat__plus">+</span></dd>
               </div>
               <div class="stat" data-reveal>
-                <dt class="mono muted">Programming languages</dt>
-                <dd><span data-counter="6">0</span></dd>
-              </div>
-              <div class="stat" data-reveal>
-                <dt class="mono muted">Spoken languages</dt>
+                <dt class="mono muted">Competition finals</dt>
                 <dd><span data-counter="2">0</span></dd>
               </div>
             </dl>
@@ -334,9 +343,9 @@
                   <span>Full-stack · Web</span>
                 </div>
                 <h3 class="project__title">Stock Simulator</h3>
-                <p class="project__desc">A full-stack stock market simulator with live candlestick charts, watchlists and simulated trading — layered with analytics, AI-powered features and gamified progression.</p>
+                <p class="project__desc">Winner of the Optiver Software Engineering Competition 2024. A gamified stock market simulator with live candlestick charts, watchlists and simulated trading — built on Next.js and AWS Amplify, with Python Lambdas provisioned through Terraform.</p>
                 <ul class="tags" aria-label="Highlights">
-                  <li>Real-time data</li><li>Analytics</li><li>AI features</li>
+                  <li>Competition winner</li><li>Real-time data</li><li>AWS · Terraform</li>
                 </ul>
                 <div class="project__links">
                   <a class="link-arrow" href="https://stockgame-josephs-projects-d5a2dc89.vercel.app/" target="_blank" rel="noopener" data-cursor="link"><span class="roll" data-text="Live site">Live site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
@@ -499,7 +508,7 @@
             <div class="tile__body">
               <span class="tile__kicker mono">Frontend</span>
               <h3 class="tile__title">Interfaces that feel effortless</h3>
-              <p class="tile__desc">Interactive, accessible UIs with Next.js and modern component systems — ShadCN, Material Tailwind and Aceternity UI.</p>
+              <p class="tile__desc">Accessible, data-dense UIs in React, Next.js and TypeScript — from component systems to error boundaries and performance instrumentation.</p>
             </div>
           </article>
 
@@ -510,18 +519,18 @@
                 <div class="orbit__ring orbit__ring--1"></div>
                 <div class="orbit__ring orbit__ring--2"></div>
                 <div class="orbit__core mono">&lt;/&gt;</div>
-                <span class="orbit__item is-pro" style="--i:0;--n:3;--r:1">C</span>
+                <span class="orbit__item is-pro" style="--i:0;--n:3;--r:1">TypeScript</span>
                 <span class="orbit__item is-pro" style="--i:1;--n:3;--r:1">Python</span>
                 <span class="orbit__item is-pro" style="--i:2;--n:3;--r:1">JavaScript</span>
                 <span class="orbit__item" style="--i:0;--n:3;--r:2">Rust</span>
-                <span class="orbit__item" style="--i:1;--n:3;--r:2">Java</span>
+                <span class="orbit__item" style="--i:1;--n:3;--r:2">C</span>
                 <span class="orbit__item" style="--i:2;--n:3;--r:2">C++</span>
               </div>
             </div>
             <div class="tile__body">
               <span class="tile__kicker mono">Languages</span>
               <h3 class="tile__title">Polyglot by default</h3>
-              <p class="tile__desc">Proficient in <strong>C, Python and JavaScript</strong>. Trained in Rust, Java and C++.</p>
+              <p class="tile__desc">Proficient in <strong>TypeScript, JavaScript and Python</strong>. Comfortable in C, C++ and Rust.</p>
             </div>
           </article>
 
@@ -533,7 +542,7 @@
             <div class="tile__body">
               <span class="tile__kicker mono">Backend</span>
               <h3 class="tile__title">APIs built to scale</h3>
-              <p class="tile__desc">Server-side logic, APIs and data models designed for reliability and scale.</p>
+              <p class="tile__desc">APIs and data layers with FastAPI, OAuth2 and JWT, plus Backend-for-Frontend services that shape data for the UI.</p>
             </div>
           </article>
 
@@ -552,7 +561,7 @@
             <div class="tile__body">
               <span class="tile__kicker mono">DevOps</span>
               <h3 class="tile__title">Shipping on autopilot</h3>
-              <p class="tile__desc">Automated delivery pipelines, infrastructure provisioning and monitoring for continuous deployment.</p>
+              <p class="tile__desc">Docker, infrastructure as code with Terraform, and CloudWatch monitoring for continuous delivery.</p>
             </div>
           </article>
 
@@ -580,7 +589,7 @@
             <div class="tile__body">
               <span class="tile__kicker mono">Cloud · AWS</span>
               <h3 class="tile__title">Serverless architecture</h3>
-              <p class="tile__desc">Amplify, S3, Lambda and API Gateway — wired together into lean, scalable backends.</p>
+              <p class="tile__desc">Amplify, Lambda, API Gateway, S3 and DynamoDB — wired together into lean, scalable backends.</p>
             </div>
           </article>
 
@@ -595,7 +604,7 @@
             <div class="tile__body">
               <span class="tile__kicker mono">Testing &amp; QA</span>
               <h3 class="tile__title">Confidence in every release</h3>
-              <p class="tile__desc">Unit, integration and end-to-end testing so features ship working — and stay that way.</p>
+              <p class="tile__desc">Jest unit tests, integration and end-to-end checks, plus error boundaries and performance metrics that catch problems early.</p>
             </div>
           </article>
         </div>
@@ -609,9 +618,9 @@
           <div class="resume__intro">
             <span class="section__index mono" data-scramble>04 — Résumé</span>
             <h2 class="section__title" id="resume-title" data-reveal-lines>
-              Ready for a <em class="serif">professional</em> environment.
+              Proven in a <em class="serif">professional</em> environment.
             </h2>
-            <p class="muted" data-reveal>A creative, detail-driven engineer with hands-on experience across frontend, backend, AWS and DevOps — comfortable owning features from first commit to production.</p>
+            <p class="muted" data-reveal>A detail-driven engineer with production experience at TikTok and an honours degree from UNSW — comfortable owning features from first commit to production, and measuring the impact.</p>
             <div data-reveal>
               <a href="https://drive.google.com/file/d/1C76jLSKs9I9jFQUmLN4Y-GKgnsuE2Itx/view?usp=sharing" target="_blank" rel="noopener" class="btn btn--primary" data-magnetic data-cursor="link">
                 <span class="btn__fill" aria-hidden="true"></span>
@@ -623,26 +632,53 @@
 
           <ol class="rows">
             <li class="row" data-reveal>
-              <span class="row__label mono">Education</span>
-              <span class="row__title">Software Engineering degree</span>
-              <span class="row__meta mono">In progress</span>
-            </li>
-            <li class="row" data-reveal>
               <span class="row__label mono">Experience</span>
-              <span class="row__title">DevOps &amp; software development</span>
-              <span class="row__meta mono">Hands-on</span>
+              <span class="row__title">Frontend Software Engineer Intern, TikTok</span>
+              <span class="row__meta mono">Dec 2024 – May 2025</span>
             </li>
             <li class="row" data-reveal>
-              <span class="row__label mono">Focus</span>
-              <span class="row__title">Frontend · Backend · AWS · DevOps</span>
-              <span class="row__meta mono">Full-stack</span>
+              <span class="row__label mono">Education</span>
+              <span class="row__title">B.E. (Hons) Software Engineering, UNSW</span>
+              <span class="row__meta mono">2022 – 2026</span>
+            </li>
+            <li class="row" data-reveal>
+              <span class="row__label mono">Award</span>
+              <span class="row__title">Winner, Optiver Software Engineering Competition</span>
+              <span class="row__meta mono">2024</span>
+            </li>
+            <li class="row" data-reveal>
+              <span class="row__label mono">Award</span>
+              <span class="row__title">Finalist, Macquarie Group Software Engineering Competition</span>
+              <span class="row__meta mono">2023</span>
             </li>
             <li class="row" data-reveal>
               <span class="row__label mono">Languages</span>
-              <span class="row__title">English &amp; Chinese</span>
-              <span class="row__meta mono">Fluent</span>
+              <span class="row__title">English &amp; Simplified Chinese</span>
+              <span class="row__meta mono">HSK 6</span>
             </li>
           </ol>
+        </div>
+
+        <div class="impact" data-reveal>
+          <p class="impact__title mono">Impact at TikTok</p>
+          <dl class="impact__grid">
+            <div class="impact__item">
+              <dt>Faster performance-issue detection, via a Performance API webhook</dt>
+              <dd><span data-counter="63">0</span><span class="impact__unit">%</span></dd>
+            </div>
+            <div class="impact__item">
+              <dt>Faster error identification with targeted error boundaries</dt>
+              <dd><span class="impact__unit">~</span><span data-counter="80">0</span><span class="impact__unit">%</span></dd>
+            </div>
+            <div class="impact__item">
+              <dt>Estimated operator-efficiency gain from a page overhaul</dt>
+              <dd><span class="impact__unit">+</span><span data-counter="34">0</span><span class="impact__unit">%</span></dd>
+            </div>
+            <div class="impact__item">
+              <dt>Less manual data retrieval across 5+ services</dt>
+              <dd><span data-counter="27">0</span><span class="impact__unit">%</span></dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
