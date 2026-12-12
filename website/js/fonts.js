@@ -10,13 +10,20 @@ const stack = (name, fallback = 'ui-sans-serif, system-ui, sans-serif') => `"${n
 const SERIF = '"Times New Roman", serif';
 const MONO = 'ui-monospace, Menlo, Consolas, monospace';
 
-export const DEFAULT_FONTS = 'geist';
+export const DEFAULT_FONTS = 'bricolage';
 export const FONTS = {
+  bricolage: {
+    label: 'Bricolage Grotesque',
+    note: 'Characterful grotesk with ink traps',
+    families: null, // loaded by index.html
+    vars: {},
+    track: 0.7,
+  },
   geist: {
     label: 'Geist + Instrument Serif',
     note: 'Precise, modern, product-grade',
-    families: null, // loaded by index.html
-    vars: {},
+    families: ['Geist:wght@100..900', 'Geist+Mono:wght@400;500'],
+    vars: { sans: stack('Geist'), mono: stack('Geist Mono', MONO) },
     track: 1,
   },
   instrument: {
@@ -26,18 +33,11 @@ export const FONTS = {
     vars: { sans: stack('Instrument Sans'), mono: stack('JetBrains Mono', MONO) },
     track: 0.8,
   },
-  bricolage: {
-    label: 'Bricolage Grotesque',
-    note: 'Characterful grotesk with ink traps',
-    families: ['Bricolage+Grotesque:opsz,wght@12..96,200..800', 'DM+Mono:wght@400;500'],
-    vars: { sans: stack('Bricolage Grotesque'), mono: stack('DM Mono', MONO) },
-    track: 0.7,
-  },
   fraunces: {
     label: 'Fraunces + Geist',
     note: 'Soft editorial serif headlines',
-    families: ['Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900'],
-    vars: { display: stack('Fraunces', SERIF), serif: stack('Fraunces', SERIF) },
+    families: ['Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900', 'Geist:wght@100..900', 'Geist+Mono:wght@400;500'],
+    vars: { display: stack('Fraunces', SERIF), serif: stack('Fraunces', SERIF), sans: stack('Geist'), mono: stack('Geist Mono', MONO) },
     track: 0.45,
   },
   space: {

@@ -63,12 +63,12 @@
   --accent-ink: #0c2830;
 
   /* Type */
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-serif: "Instrument Serif", "Times New Roman", serif;
   /* Big headings. Font presets (js/fonts.js) may swap these and scale tracking. */
   --font-display: var(--font-sans);
-  --track: 1;
+  --track: 0.7; /* Letter-spacing values below were tuned for Geist; Bricolage wants ~70% of them */
 
   /* Layout */
   --container: 1400px;
@@ -869,8 +869,16 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   white-space: nowrap;
 }
 .marquee__track i { font-style: normal; font-size: 0.5em; color: var(--accent-text); }
-.marquee__row--alt .marquee__track { color: transparent; -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.3); }
-.marquee__row--alt .marquee__track i { -webkit-text-stroke: 0; color: var(--muted); }
+.marquee__row--alt .marquee__track {
+  /* Serif italic, not outlined: variable fonts show overlapping contours under text-stroke */
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 74px);
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.marquee__row--alt .marquee__track i { font-style: normal; color: var(--accent-text); }
 
 /* ---------------------------------------------------------------- Sections */
 .section { position: relative; padding-block: clamp(96px, 13vw, 200px); }
@@ -959,7 +967,7 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   object-fit: cover;
   object-position: 50% 20%;
 }
-.portrait__frame > img { filter: grayscale(1) contrast(1.08) brightness(0.86); transform: scale(1.04); transition: transform 1.2s var(--ease-out); }
+.portrait__frame > img { filter: saturate(0.3) contrast(1.02) brightness(1.02); transform: scale(1.04); transition: transform 1.2s var(--ease-out); }
 .portrait:hover .portrait__frame > img { transform: scale(1.08); }
 .portrait__reveal {
   position: absolute;
@@ -1785,7 +1793,7 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
   font-weight: 600;
   line-height: 0.78;
   font-family: var(--font-display);
-  letter-spacing: calc(-0.065em * var(--track));
+  letter-spacing: calc(-0.04em * var(--track));
   text-align: center;
   white-space: nowrap;
   user-select: none;
@@ -1793,8 +1801,10 @@ html.is-theming *, html.is-theming *::before, html.is-theming *::after { transit
 .footer__word span {
   display: inline-block;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.16);
-  background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), var(--accent-text), rgba(var(--accent-rgb), 0.45) 45%, transparent 70%);
+  /* A faint fill with a pointer-following light on top (no text-stroke: see .marquee__row--alt) */
+  background:
+    radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), var(--accent-text), rgba(var(--accent-rgb), 0.55) 45%, transparent 70%),
+    linear-gradient(rgba(var(--ink-rgb), 0.06), rgba(var(--ink-rgb), 0.06));
   -webkit-background-clip: text;
   background-clip: text;
   padding-bottom: 0.04em;
