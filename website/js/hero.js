@@ -1,5 +1,5 @@
 import {
-  $, $$, clamp, effectsEnabled, getAccentRGB, hasFinePointer, lerp, pointer,
+  $, $$, clamp, cssRGB, effectsEnabled, hasFinePointer, lerp, pointer,
   prefersReducedMotion, ticker, watchVisibility,
 } from './utils.js';
 
@@ -41,7 +41,12 @@ function createDotField(hero, canvas) {
   let visible = true;
   let running = false;
   let stop = null;
-  let accent = getAccentRGB();
+  // Colours come from the active theme: resting dots use the ink colour,
+  // energised dots blend toward the accent's readable tone.
+  let ink = cssRGB('--ink-rgb', '18, 46, 56');
+  let accent = cssRGB('--accent-text-rgb', '43, 115, 133');
+  const baseAlpha = () => (document.documentElement.dataset.theme === 'dark' ? 0.13 : 0.16);
+  let base = baseAlpha();
   const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
   const waves = [];
 
@@ -103,9 +108,10 @@ function createDotField(hero, canvas) {
     const R2 = R * R;
     const t = now * 0.001;
     const [ar, ag, ab] = accent;
+    const [ir, ig, ib] = ink;
 
     // Base layer: one path for all resting dots (fast).
-    ctx.fillStyle = 'rgba(255,255,255,0.13)';
+    ctx.fillStyle = `rgba(${ir},${ig},${ib},${base})`;
     ctx.beginPath();
     const hot = [];
 
@@ -165,10 +171,10 @@ function createDotField(hero, canvas) {
       const near = clamp(1 - md / span, 0, 1);
       const energy = clamp(Math.max(near, disp / 22), 0, 1);
       const size = 0.8 + energy * 1.6;
-      const r = Math.round(lerp(255, ar, energy));
-      const g = Math.round(lerp(255, ag, energy));
-      const b = Math.round(lerp(255, ab, energy));
-      ctx.fillStyle = `rgba(${r},${g},${b},${0.13 + energy * 0.82})`;
+      const r = Math.round(lerp(ir, ar, energy));
+      const g = Math.round(lerp(ig, ag, energy));
+      const b = Math.round(lerp(ib, ab, energy));
+      ctx.fillStyle = `rgba(${r},${g},${b},${base + energy * (0.95 - base)})`;
       ctx.beginPath();
       ctx.arc(d.x, d.y, size, 0, Math.PI * 2);
       ctx.fill();
@@ -226,10 +232,14 @@ function createDotField(hero, canvas) {
     if (document.hidden) pause();
     else if (visible && document.documentElement.dataset.heroStarted) start();
   });
-  document.addEventListener('accentchange', () => {
-    accent = getAccentRGB();
+  const recolour = () => {
+    ink = cssRGB('--ink-rgb', '18, 46, 56');
+    accent = cssRGB('--accent-text-rgb', '43, 115, 133');
+    base = baseAlpha();
     if (!running) draw(performance.now(), true);
-  });
+  };
+  document.addEventListener('accentchange', recolour);
+  document.addEventListener('themechange', recolour);
 
   build();
 

@@ -1,4 +1,4 @@
-import { $, effectsEnabled, getAccentRGB, hasFinePointer, prefersReducedMotion, ticker } from './utils.js';
+import { $, cssRGB, effectsEnabled, getAccentRGB, hasFinePointer, prefersReducedMotion, ticker } from './utils.js';
 
 /* ==========================================================================
    Particle layer: click sparks and confetti on a single fixed canvas
@@ -76,7 +76,7 @@ function kick() {
 
 export function sparks(x, y) {
   if (!canvas || prefersReducedMotion() || !effectsEnabled()) return;
-  const [r, g, b] = getAccentRGB();
+  const [r, g, b] = cssRGB('--accent-text-rgb');
   const count = 10;
   for (let i = 0; i < count; i++) {
     const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
@@ -95,7 +95,13 @@ export function sparks(x, y) {
 export function confetti() {
   if (!canvas || prefersReducedMotion()) return;
   const [r, g, b] = getAccentRGB();
-  const colors = [`rgb(${r},${g},${b})`, '#f2f0eb', '#8d8c87', `rgba(${r},${g},${b},0.6)`, '#ffffff'];
+  const [dr, dg, db] = cssRGB('--accent-text-rgb');
+  const [ir, ig, ib] = cssRGB('--ink-rgb');
+  // Heavenly Hues + the current accent, with a touch of ink for contrast.
+  const colors = [
+    `rgb(${r},${g},${b})`, `rgb(${dr},${dg},${db})`, `rgba(${ir},${ig},${ib},0.75)`,
+    '#9ddae3', '#b6e2e4', '#f6c9b8',
+  ];
   const bursts = [
     { x: w * 0.15, y: h * 0.95, dir: -1.1 },
     { x: w * 0.85, y: h * 0.95, dir: -2.04 },

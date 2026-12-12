@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Maynarde Joseph — Software Engineer, Sydney</title>
   <meta name="description" content="Maynarde Joseph is a software engineering student in Sydney building full-stack web apps, systems software and cloud infrastructure." />
   <meta name="author" content="Maynarde Joseph" />
-  <meta name="theme-color" content="#0a0a0b" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#fbfff4" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://maynardejoseph.vercel.app/" />
 
   <!-- Open Graph / Twitter -->
@@ -38,9 +38,23 @@
       var r = document.documentElement;
       r.classList.replace('no-js', 'js');
       try {
-        var accents = { volt: ['#c8f03c', '200, 240, 60'], cobalt: ['#4d82ff', '77, 130, 255'], iris: ['#a28bff', '162, 139, 255'], rose: ['#ff5c8a', '255, 92, 138'], mint: ['#34e0a1', '52, 224, 161'] };
+        if (localStorage.getItem('mj:theme') === 'dark') {
+          r.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0a0a0b');
+        }
+        // [bright, bright rgb, deep, deep rgb] — keep in sync with ACCENTS in js/palette.js
+        var accents = {
+          lagoon: ['#5fb8c9', '95, 184, 201', '#1d6878', '29, 104, 120'],
+          blush: ['#f2a68c', '242, 166, 140', '#b0482a', '176, 72, 42'],
+          iris: ['#a9a2f2', '169, 162, 242', '#5b47c9', '91, 71, 201'],
+          sage: ['#9fd3b0', '159, 211, 176', '#2c7a4b', '44, 122, 75'],
+          ember: ['#ff5c28', '255, 92, 40', '#c2410c', '194, 65, 12']
+        };
         var a = accents[localStorage.getItem('mj:accent')];
-        if (a) { r.style.setProperty('--accent', a[0]); r.style.setProperty('--accent-rgb', a[1]); }
+        if (a) {
+          r.style.setProperty('--accent', a[0]); r.style.setProperty('--accent-rgb', a[1]);
+          r.style.setProperty('--accent-deep', a[2]); r.style.setProperty('--accent-deep-rgb', a[3]);
+        }
         if (localStorage.getItem('mj:effects') === 'off') r.classList.add('no-effects');
         if (localStorage.getItem('mj:motion') === 'reduced') r.classList.add('reduce-motion');
       } catch (e) {}
@@ -110,6 +124,21 @@
       </nav>
 
       <div class="nav__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle data-cursor="link" aria-label="Switch to Midnight theme" aria-pressed="false">
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <mask id="theme-moon-mask">
+              <rect x="0" y="0" width="24" height="24" fill="#fff" />
+              <circle class="theme-toggle__bite" cx="15.4" cy="8.6" r="4.3" fill="#000" />
+            </mask>
+            <circle class="theme-toggle__core" cx="12" cy="12" r="5" mask="url(#theme-moon-mask)" />
+            <g class="theme-toggle__rays">
+              <line x1="12" y1="1.5" x2="12" y2="3.5" /><line x1="12" y1="20.5" x2="12" y2="22.5" />
+              <line x1="1.5" y1="12" x2="3.5" y2="12" /><line x1="20.5" y1="12" x2="22.5" y2="12" />
+              <line x1="4.6" y1="4.6" x2="6" y2="6" /><line x1="18" y1="18" x2="19.4" y2="19.4" />
+              <line x1="4.6" y1="19.4" x2="6" y2="18" /><line x1="18" y1="6" x2="19.4" y2="4.6" />
+            </g>
+          </svg>
+        </button>
         <button class="kbd-btn" type="button" data-open-palette data-cursor="link" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
           <span class="kbd-btn__label">Menu</span>
           <kbd data-mod-key aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd>
@@ -457,7 +486,7 @@
                   </label>
                   <label class="pg-control">
                     <span class="mono">Hue</span>
-                    <input type="range" min="0" max="360" value="18" data-pg-hue aria-label="Accent hue" />
+                    <input type="range" min="0" max="360" value="192" data-pg-hue aria-label="Accent hue" />
                   </label>
                   <label class="pg-switch">
                     <input type="checkbox" checked data-pg-theme aria-label="Dark preview" />

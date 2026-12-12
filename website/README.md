@@ -13,7 +13,7 @@ Hand-built with vanilla HTML, CSS and JavaScript (ES modules). There is no frame
 | **Text effects** | Rolling letter links, masked word reveals, scrambled section labels, and an About paragraph that lights up word by word as you scroll. |
 | **Projects** | 3D tilt cards with a moving glare, a spotlight border and an animated filter (All / Web / Systems / Games) with FLIP transitions. |
 | **Capabilities bento** | Every tile is a small live demo: a component playground, an orbit of languages, a streaming API log, a CI/CD pipeline, an AWS architecture map and a test-runner terminal. |
-| **Command palette** | <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> (or <kbd>/</kbd>) to jump to sections, open projects, copy the link, switch the accent colour (6 themes, remembered), toggle the cursor or effects, or pause motion. |
+| **Command palette** | <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> (or <kbd>/</kbd>) to jump to sections, open projects, copy the link, switch between the light and dark theme or the accent colour (both remembered), toggle the cursor or effects, or pause motion. |
 | **Details** | A first-visit preloader, magnetic buttons, a scroll-velocity marquee, a live Sydney clock, a scroll-progress ring, a pointer-lit footer wordmark, click sparks and a Konami-code easter egg. |
 | **Quality** | Respects `prefers-reduced-motion`, keyboard accessible (skip link, visible focus, focus-trapped dialog), passes axe-core with no violations, semantic landmarks, JSON-LD, Open Graph image, sitemap, 404 page. |
 
@@ -36,6 +36,7 @@ website/
 │   ├── work.js         # Project filters
 │   ├── skills.js       # Live capability demos
 │   ├── palette.js      # Command palette, accents, Konami code
+│   ├── theme.js        # Light/dark themes with a circular reveal
 │   └── fx.js           # Particle canvas (sparks, confetti)
 ├── assets/             # WebP screenshots, portrait, icons, OG image
 ├── vercel.json         # Caching + security headers
@@ -65,5 +66,5 @@ Then open http://localhost:4173.
 
 - **Text and projects:** edit `index.html`. Each project is one `<article class="project">`. Its `data-category` value (`web`, `systems`, `games`, separated by spaces) drives the filters. Update the counts in the filter buttons if they change.
 - **Screenshots:** add a WebP file to `assets/`, ideally about 1400px wide.
-- **Colours and type:** edit the tokens at the top of `css/styles.css`. Accent presets live in `js/palette.js` (`ACCENTS`). The inline script in `<head>` mirrors them to avoid a flash on load.
+- **Colours and type:** edit the tokens at the top of `css/styles.css`. The default light theme, *Heavenly*, uses the "Heavenly Hues" palette (`#FBFFF4`, `#FCF2EC`, `#92C9D5`, `#9DDAE3`, `#B6E2E4`, `#DAEEEF`). The `[data-theme="dark"]` block below it defines *Midnight*. Accent presets live in `js/palette.js` (`ACCENTS`). Each has a bright tone for fills and a deeper tone for text on light backgrounds. The inline script in `<head>` mirrors them to avoid a flash on load.
 - **Palette commands:** edit `buildCommands()` in `js/palette.js`.

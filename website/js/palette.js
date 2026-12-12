@@ -1,9 +1,10 @@
 import { $, $$, escapeHTML, store, toast } from './utils.js';
 import { toggleCursor } from './cursor.js';
 import { confetti } from './fx.js';
+import { THEMES, currentTheme, setTheme } from './theme.js';
 
 /* ==========================================================================
-   Command palette (⌘K / Ctrl K), accent themes, preferences, Konami code
+   Command palette (⌘K / Ctrl K), themes, accents, preferences, Konami code
    ========================================================================== */
 
 const LINKS = {
@@ -12,21 +13,26 @@ const LINKS = {
   resume: 'https://drive.google.com/file/d/1C76jLSKs9I9jFQUmLN4Y-GKgnsuE2Itx/view?usp=sharing',
 };
 
+// `hex` is the bright tone (fills, glows); `deep` is the accessible text tone on light backgrounds.
+// Keep in sync with the inline pre-paint script in index.html.
+export const DEFAULT_ACCENT = 'heavenly';
 export const ACCENTS = {
-  ember: { label: 'Ember', hex: '#ff5c28', rgb: '255, 92, 40' },
-  volt: { label: 'Volt', hex: '#c8f03c', rgb: '200, 240, 60' },
-  cobalt: { label: 'Cobalt', hex: '#4d82ff', rgb: '77, 130, 255' },
-  iris: { label: 'Iris', hex: '#a28bff', rgb: '162, 139, 255' },
-  rose: { label: 'Rose', hex: '#ff5c8a', rgb: '255, 92, 138' },
-  mint: { label: 'Mint', hex: '#34e0a1', rgb: '52, 224, 161' },
+  heavenly: { label: 'Heavenly', hex: '#92c9d5', rgb: '146, 201, 213', deep: '#2b7385', deepRgb: '43, 115, 133' },
+  lagoon: { label: 'Lagoon', hex: '#5fb8c9', rgb: '95, 184, 201', deep: '#1d6878', deepRgb: '29, 104, 120' },
+  blush: { label: 'Blush', hex: '#f2a68c', rgb: '242, 166, 140', deep: '#b0482a', deepRgb: '176, 72, 42' },
+  iris: { label: 'Iris', hex: '#a9a2f2', rgb: '169, 162, 242', deep: '#5b47c9', deepRgb: '91, 71, 201' },
+  sage: { label: 'Sage', hex: '#9fd3b0', rgb: '159, 211, 176', deep: '#2c7a4b', deepRgb: '44, 122, 75' },
+  ember: { label: 'Ember', hex: '#ff5c28', rgb: '255, 92, 40', deep: '#c2410c', deepRgb: '194, 65, 12' },
 };
 
 export function applyAccent(key, { announce = false } = {}) {
-  const accent = ACCENTS[key] || ACCENTS.ember;
+  if (!ACCENTS[key]) key = DEFAULT_ACCENT;
+  const accent = ACCENTS[key];
   const root = document.documentElement;
   root.style.setProperty('--accent', accent.hex);
   root.style.setProperty('--accent-rgb', accent.rgb);
-  $('meta[name="theme-color"]')?.setAttribute('content', '#0a0a0b');
+  root.style.setProperty('--accent-deep', accent.deep);
+  root.style.setProperty('--accent-deep-rgb', accent.deepRgb);
   store.set('mj:accent', key);
   document.dispatchEvent(new CustomEvent('accentchange', { detail: key }));
   if (announce) toast(`Accent set to ${accent.label}`);
@@ -71,9 +77,14 @@ function buildCommands() {
       },
     },
 
+    ...Object.entries(THEMES).map(([key, t]) => ({
+      group: 'Appearance', label: `Theme: ${t.label}`, swatch: t.swatch, keywords: `mode ${t.keywords}`,
+      hint: currentTheme() === key ? 'Current' : '',
+      run: () => setTheme(key, { announce: true }),
+    })),
     ...Object.entries(ACCENTS).map(([key, a]) => ({
-      group: 'Appearance', label: `Accent: ${a.label}`, swatch: a.hex, keywords: 'theme colour color',
-      hint: store.get('mj:accent', 'ember') === key ? 'Current' : '',
+      group: 'Appearance', label: `Accent: ${a.label}`, swatch: a.hex, keywords: 'colour color palette',
+      hint: store.get('mj:accent', DEFAULT_ACCENT) === key ? 'Current' : '',
       run: () => applyAccent(key, { announce: true }),
     })),
     {
@@ -264,7 +275,7 @@ export function initPalette() {
 
 function unlockSecret() {
   const keys = Object.keys(ACCENTS);
-  const original = store.get('mj:accent', 'ember');
+  const original = store.get('mj:accent', DEFAULT_ACCENT);
   confetti();
   toast('Secret unlocked — nice moves.', 3200);
   let i = 0;

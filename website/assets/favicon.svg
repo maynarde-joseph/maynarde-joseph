@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0a0a0b"/>
-  <rect x="0.5" y="0.5" width="63" height="63" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
-  <text x="29" y="41" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-1.2" fill="#f2f0eb" text-anchor="middle">MJ</text>
-  <rect x="45" y="35" width="6" height="6" fill="#ff5c28"/>
+  <rect width="64" height="64" rx="16" fill="#122e38"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="29" y="41" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-1.2" fill="#fbfff4" text-anchor="middle">MJ</text>
+  <rect x="45" y="35" width="6" height="6" fill="#92c9d5"/>
 </svg>

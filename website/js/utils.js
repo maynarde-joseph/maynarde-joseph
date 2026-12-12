@@ -89,10 +89,13 @@ export function toast(message, ms = 2600) {
 }
 
 /* ------------------------------------------------------------------ Accent colour */
-export function getAccentRGB() {
-  const raw = getComputedStyle(root).getPropertyValue('--accent-rgb').trim() || '255, 92, 40';
+/** Read an "r, g, b" custom property from :root as a number triple. */
+export function cssRGB(name, fallback = '146, 201, 213') {
+  const raw = getComputedStyle(root).getPropertyValue(name).trim() || fallback;
   return raw.split(',').map((n) => parseInt(n, 10));
 }
+
+export const getAccentRGB = () => cssRGB('--accent-rgb');
 
 export const escapeHTML = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

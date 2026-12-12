@@ -5,24 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found — Maynarde Joseph</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="theme-color" content="#fbfff4" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
   <style>
-    :root { --bg: #0a0a0b; --fg: #f2f0eb; --muted: #8d8c87; --accent: #ff5c28; --line: rgba(255,255,255,.08); }
+    :root { --bg: #fbfff4; --fg: #122e38; --muted: #5a7178; --accent: #92c9d5; --accent-deep: #2b7385; --on-fg: #fbfff4; --ink-rgb: 18,46,56; }
+    [data-theme="dark"] { --bg: #0a0a0b; --fg: #f2f0eb; --muted: #8d8c87; --accent-deep: #92c9d5; --on-fg: #0a0a0b; --ink-rgb: 255,255,255; }
     * { box-sizing: border-box; margin: 0; }
     html, body { height: 100%; }
     body {
       display: grid;
       place-items: center;
       padding: 24px;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--fg);
       font-family: "Geist", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-      background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(var(--ink-rgb), .1) 1px, transparent 1px);
       background-size: 28px 28px;
     }
     main { text-align: center; display: grid; gap: 20px; justify-items: center; }
@@ -31,25 +32,28 @@
       font-weight: 500;
       line-height: .8;
       letter-spacing: -.06em;
-      background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), var(--accent), var(--fg) 70%);
+      background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), var(--accent-deep), var(--accent) 22%, var(--fg) 70%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-    .mono { font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .mono { font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep); }
     h1 { font-size: clamp(24px, 3vw, 36px); font-weight: 500; letter-spacing: -.03em; }
     h1 em { font-family: "Instrument Serif", serif; font-weight: 400; }
     p { color: var(--muted); max-width: 40ch; }
     a {
       display: inline-flex; align-items: center; gap: 10px;
       height: 52px; padding: 0 24px; margin-top: 8px;
-      border-radius: 999px; background: var(--accent); color: var(--bg);
+      border-radius: 999px; background: var(--accent); color: #0c2830;
       font-weight: 500; text-decoration: none;
-      transition: background-color .3s ease;
+      transition: background-color .3s ease, color .3s ease;
     }
-    a:hover { background: var(--fg); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    a:hover { background: var(--fg); color: var(--on-fg); }
+    a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
   </style>
+  <script>
+    try { if (localStorage.getItem('mj:theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
 </head>
 <body>
   <main>
