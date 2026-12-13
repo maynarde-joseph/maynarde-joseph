@@ -67,7 +67,7 @@ function boot() {
 
   // Friendly hello for fellow developers.
   console.log(
-    '%cMaynarde Joseph%c\nHand-built with vanilla HTML, CSS & JavaScript.\nPress ⌘K / Ctrl K anywhere for shortcuts.',
+    '%cMaynarde Joseph%c\nBuilt with vanilla HTML, CSS & JavaScript.\nPress ⌘K / Ctrl K anywhere for shortcuts.',
     'font: 600 20px/1.4 Geist, system-ui; color: #2b7385',
     'font: 13px/1.6 Geist Mono, monospace; color: #5a7178'
   );

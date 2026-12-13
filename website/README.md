@@ -2,7 +2,7 @@
 
 Personal portfolio of **Maynarde Joseph**, software engineering student in Sydney.
 
-Hand-built with vanilla HTML, CSS and JavaScript (ES modules). There is no framework, no build step and no runtime dependency beyond Google Fonts.
+Built with vanilla HTML, CSS and JavaScript (ES modules). There is no framework, no build step and no runtime dependency beyond Google Fonts.
 
 ## Highlights
 
