@@ -11,7 +11,6 @@ import { FONTS, currentFonts, applyFonts } from './fonts.js';
 const LINKS = {
   linkedin: 'https://www.linkedin.com/in/maynarde-joseph-1a38782a1/',
   github: 'https://github.com/maynarde-joseph',
-  resume: 'https://drive.google.com/file/d/1C76jLSKs9I9jFQUmLN4Y-GKgnsuE2Itx/view?usp=sharing',
 };
 
 // `hex` is the bright tone (fills, glows); `deep` is the accessible text tone on light backgrounds.
@@ -51,7 +50,7 @@ function buildCommands() {
     { group: 'Navigate', label: 'Home', icon: '⌂', hint: 'Top', run: goTo('home') },
     { group: 'Navigate', label: 'About', icon: '01', hint: 'Section', run: goTo('about') },
     { group: 'Navigate', label: 'Selected work', icon: '02', hint: 'Section', run: goTo('work') },
-    { group: 'Navigate', label: 'Capabilities', icon: '03', hint: 'Section', run: goTo('skills') },
+    { group: 'Navigate', label: 'Toolkit', icon: '03', hint: 'Section', keywords: 'skills stack', run: goTo('skills') },
     { group: 'Navigate', label: 'Résumé', icon: '04', hint: 'Section', run: goTo('resume') },
     { group: 'Navigate', label: 'Contact', icon: '05', hint: 'Section', run: goTo('contact') },
 
@@ -65,7 +64,6 @@ function buildCommands() {
 
     { group: 'Connect', label: 'LinkedIn', icon: 'in', hint: 'Profile', run: open(LINKS.linkedin) },
     { group: 'Connect', label: 'GitHub', icon: 'gh', hint: '@maynarde-joseph', run: open(LINKS.github) },
-    { group: 'Connect', label: 'View résumé', icon: 'cv', hint: 'PDF', keywords: 'resume cv', run: open(LINKS.resume) },
     {
       group: 'Connect', label: 'Copy link to this site', icon: '⧉', keywords: 'share url',
       run: async () => {

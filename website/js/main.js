@@ -6,7 +6,6 @@ import { initText } from './text.js';
 import { initScroll } from './scroll.js';
 import { initInteractions } from './interactions.js';
 import { initWork } from './work.js';
-import { initSkills } from './skills.js';
 import { initPalette } from './palette.js';
 import { initFX } from './fx.js';
 import { initTheme } from './theme.js';
@@ -60,7 +59,6 @@ function boot() {
   initScroll();
   initInteractions();
   initWork();
-  initSkills();
   const hero = initHero();
 
   initPreloader().then(() => hero.intro());

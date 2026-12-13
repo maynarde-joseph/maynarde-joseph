@@ -88,8 +88,7 @@ function initTilt() {
 }
 
 /* ------------------------------------------------------------------ Spotlights
-   Cards: a soft light + glowing border that follows the pointer.
-   Bento: one pointer drives every tile so the glow bleeds across edges. */
+   Cards: a soft light + glowing border that follows the pointer. */
 function initSpotlights() {
   $$('[data-spotlight]').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
@@ -98,22 +97,10 @@ function initSpotlights() {
       el.style.setProperty('--my', `${e.clientY - r.top}px`);
     });
   });
-
-  const bento = $('[data-bento]');
-  if (bento) {
-    const tiles = $$('.tile', bento);
-    bento.addEventListener('pointermove', (e) => {
-      tiles.forEach((tile) => {
-        const r = tile.getBoundingClientRect();
-        tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        tile.style.setProperty('--my', `${e.clientY - r.top}px`);
-      });
-    });
-  }
 }
 
 /* ------------------------------------------------------------------ Portrait lens
-   Greyscale portrait; a circular lens reveals full colour under the cursor. */
+   Softly desaturated portrait; a circular lens reveals full colour under the cursor. */
 function initPortrait() {
   const fig = $('[data-portrait]');
   if (!fig) return;
